@@ -1,13 +1,18 @@
-import Header from "@/components/Header";
-import PostFeed from "@/components/PostFeed";
+import Link from "next/link";
+import { Feed } from "@/components/Feed";
 
-// 土台となるフィード画面。検索オーバーレイを開いてもこの画面はアンマウントされず、
-// PostCard のいいね state やスクロール位置が保持される。
+// フィード画面（土台）。
+// 「検索」リンクで /search へソフトナビゲーションすると、@modal/(.)search が
+// intercept してオーバーレイ表示になる。その間もこの画面はアンマウントされず、
+// Feed のいいね状態は保持される。
 export default function PostPage() {
   return (
-    <div className="h-full overflow-y-auto">
-      <Header />
-      <PostFeed />
-    </div>
+    <main>
+      <nav>
+        <Link href="/search">検索</Link>
+      </nav>
+      <h1>フィード</h1>
+      <Feed />
+    </main>
   );
 }

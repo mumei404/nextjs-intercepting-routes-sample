@@ -1,10 +1,12 @@
-import SearchResults from "@/components/SearchResults";
-import StackScreen from "@/components/StackScreen";
+import { BackButton } from "@/components/BackButton";
+import { Overlay } from "@/components/Overlay";
+import { SearchResults } from "@/components/SearchResults";
 
-// 検索画面の上にスタックされる結果画面（intercept 版）。
-// searchParams は Promise なので await する。StackScreen が右からスライドインし、
-// 戻るボタン（router.back()）で一つ下＝検索画面に戻る。
-export default async function InterceptedResultsPage({
+// intercept 版の検索結果画面。
+// /search/results も同様に modal スロット内で intercept される。
+// searchParams は Promise なので await する。
+// 戻るボタン（router.back()）で一つ前の画面に戻る。
+export default async function InterceptedSearchResultsPage({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string }>;
@@ -12,8 +14,11 @@ export default async function InterceptedResultsPage({
   const { q = "" } = await searchParams;
 
   return (
-    <StackScreen title="検索結果">
-      <SearchResults q={q} />
-    </StackScreen>
+    <Overlay>
+      <main>
+        <SearchResults q={q} />
+        <BackButton />
+      </main>
+    </Overlay>
   );
 }

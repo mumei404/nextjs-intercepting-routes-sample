@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
+// サンプルの入口。フィード /post に飛ばすだけ。
 export default function Home() {
-  // サンプルの入口は /post（フィード）に固定する。
   redirect("/post");
 }

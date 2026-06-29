@@ -1,7 +1,9 @@
-import SearchScreen from "@/components/SearchScreen";
+import { SearchView } from "@/components/SearchView";
 
-// /search の実ページ。直リンクやリロード（ハードナビ）ではこちらが表示される。
-// intercept されたオーバーレイではなく、独立したフルページ。
+// /search の「実ページ」。
+// 直リンクやリロード（ハードナビ）ではここが表示される。
+// /post からのソフトナビでは @modal/(.)search が intercept するため、
+// こちらではなくオーバーレイ版が出る。
 export default function SearchPage() {
-  return <SearchScreen intercepted={false} />;
+  return <SearchView intercepted={false} />;
 }

@@ -1,5 +1,5 @@
-// 検索画面本体は layout.tsx の <SearchScreen /> 側にある。
-// /search だけのときは追加のスタック層は無いので null。
-export default function Page() {
+// 検索画面の中身は layout.tsx の SearchView 側にある。
+// /search だけのときは追加のスタック層は無いので null を返す。
+export default function InterceptedSearchPage() {
   return null;
 }
